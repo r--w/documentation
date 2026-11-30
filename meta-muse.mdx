@@ -1,0 +1,77 @@
+---
+title: 'Use CoinPaprika in Meta Muse'
+sidebarTitle: "Meta Muse"
+description: 'Give Meta Muse live crypto market data from CoinPaprika: prices, market caps, volumes, exchanges and token prices by contract address for 12,000+ cryptocurrencies. Add it as a custom connector with one prompt. No API key needed to start.'
+keywords: ["meta muse", "muse connector", "muse custom connector", "muse crypto", "muse crypto prices", "meta ai agent crypto", "coinpaprika mcp"]
+---
+
+[Muse](https://ai.meta.com/muse/) is Meta's personal AI agent. It reaches outside services through connectors, and it can build a custom connector when you ask for one in a chat. The hosted CoinPaprika MCP server needs no API key or account, so one prompt is enough.
+
+## Add CoinPaprika as a custom connector
+
+Paste this into a chat with Muse:
+
+```
+Create a custom connector for CoinPaprika, a crypto market data API.
+Its hosted MCP server is at https://mcp.coinpaprika.com/streamable-http
+If you can't connect to an MCP server, call the JSON-RPC endpoint
+https://mcp.coinpaprika.com/json-rpc instead, with the same tools.
+Docs: https://docs.coinpaprika.com/mcp-introduction
+It needs no API key. Every tool is read-only except submitFeedback.
+```
+
+Muse builds the connector itself and walks you through it, so the names and steps it shows can differ from chat to chat. Meta does not review custom connectors; check what Muse set up before you approve it. See [How Muse works with Connectors](https://www.meta.com/help/artificial-intelligence/1687253048996149/).
+
+## Verify
+
+Ask a question that needs live data:
+
+```
+What's the price of Bitcoin right now and how much did it move in 24 hours?
+```
+
+Muse should call the CoinPaprika tools and answer with current data. Other things to try:
+
+- "Show me the top 10 cryptocurrencies by market cap."
+- "What's the total crypto market cap and Bitcoin dominance today?"
+- "What token is 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 on Ethereum and what's its price?"
+
+## What the connector calls
+
+Every tool call is one JSON-RPC request. This is what Muse sends when it uses the JSON-RPC endpoint:
+
+```bash
+curl -s https://mcp.coinpaprika.com/json-rpc \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getTickersById","arguments":{"coinId":"btc-bitcoin"}}}'
+```
+
+The server covers coins, tickers, markets, exchanges, OHLCV, contracts, tags, people and global market stats across 12,000+ cryptocurrencies and 350+ exchanges. See the [MCP server overview](/mcp-introduction) and the [JSON-RPC usage guide](/mcp-json-rpc-usage).
+
+## What needs a paid plan
+
+A few tools run on your own paid CoinPaprika plan: `getCoinOHLCVHistorical` (OHLCV over a date range), `getMappings`, `getChangelogIDs` and `keyInfo`. Without a key they answer `CP402_PAID_ENDPOINT` with the plan they need. The two historical price tools, `getTickersHistoricalById` and `getHistoricalTickerByContract`, work without a key for daily points up to a year back and hourly points up to 24 hours back. Plans are on the [pricing page](https://coinpaprika.com/api/pricing/).
+
+## Resources
+
+- [MCP server overview](/mcp-introduction)
+- [JSON-RPC usage guide](/mcp-json-rpc-usage)
+- [API plans](/api-plans)
+- [Muse](https://ai.meta.com/muse/) and [Muse download and availability](https://ai.meta.com/muse/download/)
+
+## FAQs
+
+<AccordionGroup>
+  <Accordion title="Do I need an API key to use CoinPaprika in Muse?">
+    No. The hosted server works without a key for every tool except the paid ones listed above.
+  </Accordion>
+  <Accordion title="Can Muse trade or move funds through CoinPaprika?">
+    No. CoinPaprika is market data only. No tool places orders, swaps tokens or touches a wallet.
+  </Accordion>
+  <Accordion title="Muse says the server is busy. What now?">
+    A `CP429_RATE_LIMITED` error means too many requests came from the same address. Wait the `retry_after_seconds` it gives, then ask again.
+  </Accordion>
+  <Accordion title="How do I remove the connector?">
+    Disconnect it in Muse under Settings, then Connectors.
+  </Accordion>
+</AccordionGroup>

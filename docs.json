@@ -51,6 +51,7 @@
                 "mcp-introduction",
                 "mcp-connect-claude-cursor",
                 "mcp-json-rpc-usage",
+                "meta-muse",
                 "tools/coverage"
               ]
             },
