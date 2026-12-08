@@ -192,16 +192,12 @@ btc_to_eth = client.price_converter(
 print(f"\n1 BTC = {btc_to_eth['price']:.6f} ETH")
 ```
 
-### People and Tags
+### Tags
 
 ```python
 from coinpaprika.client import Client
 
 client = Client()
-
-# Get person information
-person = client.people("vitalik-buterin")
-print(f"Name: {person['name']}")
 
 # Get all tags (sorted by name)
 tags = client.tags(sort_by="name")
@@ -253,9 +249,6 @@ except CoinpaprikaAPIException as e:
 - [`candle(coin_id, **params)`](/api-reference/coins/get-ohlc-for-the-last-full-day) - Get the latest OHLCV data for a coin.
 - [`historical(coin_id, **params)`](/api-reference/coins/get-historical-ohlc) - Get historical OHLCV data.
 - [`today(coin_id)`](/api-reference/coins/get-today-ohlc) - Get today's OHLC data.
-
-### People
-- [`people(person_id)`](/api-reference/people/get-person-by-id) - Get person by ID.
 
 ### Tags
 - [`tags(sort_by)`](/api-reference/tags/list-tags) - List tags.
