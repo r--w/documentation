@@ -17,7 +17,7 @@ Its hosted MCP server is at https://mcp.coinpaprika.com/streamable-http
 If you can't connect to an MCP server, call the JSON-RPC endpoint
 https://mcp.coinpaprika.com/json-rpc instead, with the same tools.
 Docs: https://docs.coinpaprika.com/mcp-introduction
-It needs no API key. Every tool is read-only except submitFeedback.
+It needs no API key. Every tool is read-only.
 ```
 
 Muse builds the connector itself and walks you through it, so the names and steps it shows can differ from chat to chat. Meta does not review custom connectors; check what Muse set up before you approve it. See [How Muse works with Connectors](https://www.meta.com/help/artificial-intelligence/1687253048996149/).
@@ -46,7 +46,7 @@ curl -s https://mcp.coinpaprika.com/json-rpc \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getTickersById","arguments":{"coinId":"btc-bitcoin"}}}'
 ```
 
-The server covers coins, tickers, markets, exchanges, OHLCV, contracts, tags, people and global market stats across 12,000+ cryptocurrencies and 350+ exchanges. See the [MCP server overview](/mcp-introduction) and the [JSON-RPC usage guide](/mcp-json-rpc-usage).
+The server covers coins, tickers, markets, exchanges, OHLCV, contracts, tags and global market stats across 12,000+ cryptocurrencies and 350+ exchanges. See the [MCP server overview](/mcp-introduction) and the [JSON-RPC usage guide](/mcp-json-rpc-usage).
 
 ## What needs a paid plan
 

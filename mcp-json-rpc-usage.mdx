@@ -107,7 +107,6 @@ All tools follow this structure:
 | getCoinMarkets | Markets for a coin | **coinId**: string; quotes: string; limit: number (50) | `{"coinId": "btc-bitcoin", "quotes": "usd,btc", "limit": 10}` |
 | getTickers | All tickers | quotes: string; limit: number (50) | `{"quotes": "usd", "limit": 10}` |
 | getTickersById | Ticker for coin | **coinId**: string; quotes: string | `{"coinId": "btc-bitcoin", "quotes": "usd"}` |
-| getPeopleById | Person details | **personId**: string | `{"personId": "satoshi-nakamoto"}` |
 | getTags | List tags | additionalFields: string; limit: number (50) | `{"additionalFields": "id,name", "limit": 10}` |
 | getTagById | Tag details | **tagId**: string; additionalFields: string | `{"tagId": "defi"}` |
 | getExchanges | List exchanges | quotes: string; limit: number (50) | `{"quotes": "usd", "limit": 10}` |
@@ -129,10 +128,9 @@ All tools follow this structure:
 | keyInfo | API key plan and monthly usage | none | `{}` |
 | getMappings | Map other providers' IDs to CoinPaprika IDs | coinpaprika: string; coinmarketcap: string; coingecko: string; cryptocompare: string; isin: string; dti: string | `{"coingecko": "bitcoin"}` |
 | getChangelogIDs | Coin ID changes made by moderators | page: number; limit: number | `{"page": 1, "limit": 50}` |
-| submitFeedback | Report a gap or problem with this server | **goal**: string; attempted_tools: string; blocked_at: string; expected: string; observed: string; severity: string | `{"goal": "Fetch hourly OHLCV", "observed": "402 returned"}` |
 
 <Note>
-  This table is the full set of 31 tools the server exposes. To confirm it against the running
+  This table is the full set of 29 tools the server exposes. To confirm it against the running
   server at any time, call `tools/list` as shown above.
 </Note>
 
