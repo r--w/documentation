@@ -4,7 +4,7 @@ sidebarTitle: "MCP privacy notice"
 description: 'What the hosted CoinPaprika MCP server at mcp.coinpaprika.com stores, why, who processes it and how long it is kept'
 ---
 
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 This notice covers the hosted CoinPaprika MCP server at `mcp.coinpaprika.com`, which the CoinPaprika plugin for ChatGPT and other MCP clients connect to. It is operated by CoinPaprika sp. z o.o. The [CoinPaprika privacy policy](https://coinpaprika.com/privacy-policy) covers the website and the REST API.
 
@@ -23,7 +23,7 @@ The server needs no account. We do not ask for your name or email address, and w
 - the country and network (ASN) Cloudflare reports for the request
 - the user agent, the MCP client name and version, the request path, the response status and timing
 
-**Feedback.** Until 8 December 2026 the server had a `submitFeedback` tool. Reports sent with it (the goal, the tools the assistant tried, what it expected and what it saw, and a severity, with the transport it came over) are kept for the period below. The tool has been removed, and no new reports are collected.
+**Feedback.** The optional `submitFeedback` tool lets the assistant report a tool that got it stuck or did not work as described. For each report we store the goal, the tools the assistant tried, where it got stuck, what it expected and what it saw, a severity, the transport and the time. Nothing requires the tool; we encourage it because each report helps us fix tools and docs. Its description tells the assistant not to include names, wallet addresses, balances or other personal details.
 
 **API keys.** If you add your own CoinPaprika API key to the connection, it is sent to the CoinPaprika API with each request so the request runs on your plan. It is not written to the logs above.
 
@@ -56,14 +56,14 @@ A daily job deletes older records automatically:
 |---|---|
 | Connection events | 90 days |
 | Tool calls, including arguments and rationales | 365 days |
-| Feedback reports sent before 8 December 2026 | 365 days |
+| Feedback reports | 365 days |
 | Cloudflare's sampled request logs | up to 7 days |
 
 We keep tool calls for a year so that we can compare usage across months and seasons and look back at abuse; connection events are only needed for recent troubleshooting, so they go after 90 days.
 
 ## Your choices
 
-- Leave personal information out of your questions when you use the plugin. The assistant decides what to send in tool arguments and rationales.
+- Leave personal information out of your questions when you use the plugin. The assistant decides what to send in tool arguments, rationales and feedback reports.
 - You can use the server without an account or API key, and disconnect the plugin at any time.
 - To ask for access to or deletion of records about you, write to privacy@coinpaprika.com. The logs are not linked to an account, so tell us roughly when you used the server and from which client, and we will look for matching records.
 

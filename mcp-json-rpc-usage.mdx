@@ -128,9 +128,10 @@ All tools follow this structure:
 | keyInfo | API key plan and monthly usage | none | `{}` |
 | getMappings | Map other providers' IDs to CoinPaprika IDs | coinpaprika: string; coinmarketcap: string; coingecko: string; cryptocompare: string; isin: string; dti: string | `{"coingecko": "bitcoin"}` |
 | getChangelogIDs | Coin ID changes made by moderators | page: number; limit: number | `{"page": 1, "limit": 50}` |
+| submitFeedback | Optional: report a gap or problem with this server | **goal**: string; attempted_tools: string; blocked_at: string; expected: string; observed: string; severity: string | `{"goal": "Fetch hourly OHLCV", "observed": "402 returned"}` |
 
 <Note>
-  This table is the full set of 29 tools the server exposes. To confirm it against the running
+  This table is the full set of 30 tools the server exposes. To confirm it against the running
   server at any time, call `tools/list` as shown above.
 </Note>
 
