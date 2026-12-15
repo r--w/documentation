@@ -1,7 +1,7 @@
 ---
 title: "Install CoinPaprika agent skills"
 sidebarTitle: "Agent Skills"
-description: "Add the CoinPaprika skill to Claude Code, Cursor, or any compatible AI agent with one command. Gives your agent full knowledge of the CoinPaprika REST API, CLI, and SDKs."
+description: "Add the CoinPaprika skill to Claude Code, Grok Build (formerly Cursor), or any compatible AI agent with one command. Gives your agent full knowledge of the CoinPaprika REST API, CLI, and SDKs."
 keywords: ["coinpaprika skills", "crypto agent skills", "claude code crypto skills", "crypto ai agent"]
 ---
 
@@ -10,7 +10,7 @@ keywords: ["coinpaprika skills", "crypto agent skills", "claude code crypto skil
 Agent skills are reusable instruction files that teach AI agents how to use a specific API. When you install the CoinPaprika skill, your AI agent gets a complete reference of every endpoint, CLI command, response format, and common workflow -- so it can make correct API calls without guessing.
 
 <Info>
-  Skills work with Claude Code, Cursor, Cline, OpenCode, and [many other AI agents](https://github.com/vercel-labs/skills). One install command. No API key needed for the free tier.
+  Skills work with Claude Code, Grok Build (formerly Cursor), Cline, OpenCode, and [many other AI agents](https://github.com/vercel-labs/skills). One install command. No API key needed for the free tier.
 </Info>
 
 ---
@@ -162,7 +162,7 @@ Convert 1 BTC to USD using CoinPaprika's price converter
 | **What it gives the agent** | Full API knowledge (endpoints, CLI, common workflows) | Live tool calls (30 MCP tools) | MCP tools + agent + skills |
 | **Agent makes API calls** | Yes, directly via REST or CLI | No, MCP server handles calls | MCP server handles calls |
 | **Works offline** | Yes (skill files are local) | No (needs mcp.coinpaprika.com) | No (needs MCP server) |
-| **Works with** | Claude Code (default), Cursor, Cline, and more via `--agent` flag | Claude Desktop, Cursor, VS Code | Claude Code only |
+| **Works with** | Claude Code (default), Grok Build, Cline, and more via `--agent` flag | Claude Desktop, Grok Build, VS Code | Claude Code only |
 | **Best for** | Any agent that can make HTTP calls or run CLI commands | Quick AI IDE setup with managed tools | Claude Code users who want everything bundled |
 
 <Note>
@@ -190,7 +190,7 @@ npx skills update
 
 <AccordionGroup>
 <Accordion title="Skill not loading after install">
-Restart your AI agent (Claude Code, Cursor, etc.). Skills are discovered at startup. If it still doesn't load, verify the files are in the right location:
+Restart your AI agent (Claude Code, Grok Build, etc.). Skills are discovered at startup. If it still doesn't load, verify the files are in the right location:
 
 ```bash
 ls .claude/skills/coinpaprika-api/
@@ -232,7 +232,7 @@ Skills must be direct children of `.claude/skills/`. If the files ended up neste
     icon="plug"
     href="/mcp-introduction"
   >
-    Add managed MCP tools to Claude Desktop, Cursor, or VS Code
+    Add managed MCP tools to Claude Desktop, Grok Build, or VS Code
   </Card>
   <Card
     title="Claude Code Plugin"
@@ -288,7 +288,7 @@ Skills must be direct children of `.claude/skills/`. If the files ended up neste
     Skills give your agent knowledge (API docs, CLI commands, common patterns). MCP gives your agent tools (callable functions that return live data). Skills make your agent smarter about the API; MCP does the calling for it.
   </Accordion>
   <Accordion title="Which AI agents support skills?">
-    Claude Code, Cursor, Cline, OpenCode, Aider, and many others. The `skills` CLI auto-detects your agent, or you can target one explicitly with the `--agent` flag. See the [full list of supported agents](https://github.com/vercel-labs/skills).
+    Claude Code, Grok Build, Cline, OpenCode, Aider, and many others. The `skills` CLI auto-detects your agent, or you can target one explicitly with the `--agent` flag. See the [full list of supported agents](https://github.com/vercel-labs/skills).
   </Accordion>
   <Accordion title="Can I use skills and MCP together?">
     Yes. Install the skill for deep API knowledge and connect the MCP server for tool-based access. They complement each other well.
@@ -302,7 +302,7 @@ Skills must be direct children of `.claude/skills/`. If the files ended up neste
     "mainEntity": [
       {"@type": "Question","name": "Do I need an API key to use CoinPaprika agent skills?","acceptedAnswer": {"@type": "Answer","text": "Not for the free tier. 20,000 calls/month, 2,000 assets, no key required. Paid plans need an API key."}},
       {"@type": "Question","name": "What is the difference between CoinPaprika skills and MCP?","acceptedAnswer": {"@type": "Answer","text": "Skills give your agent knowledge (API docs, CLI commands). MCP gives your agent tools (callable functions). They complement each other."}},
-      {"@type": "Question","name": "Which AI agents support CoinPaprika skills?","acceptedAnswer": {"@type": "Answer","text": "Claude Code, Cursor, Cline, OpenCode, Aider, and many others via the skills CLI by Vercel Labs."}},
+      {"@type": "Question","name": "Which AI agents support CoinPaprika skills?","acceptedAnswer": {"@type": "Answer","text": "Claude Code, Grok Build, Cline, OpenCode, Aider, and many others via the skills CLI by Vercel Labs."}},
       {"@type": "Question","name": "Can I use CoinPaprika skills and MCP together?","acceptedAnswer": {"@type": "Answer","text": "Yes. Install the skill for API knowledge and connect the MCP server for tool-based access."}}
     ]
   })}

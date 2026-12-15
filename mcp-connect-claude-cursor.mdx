@@ -1,13 +1,13 @@
 ---
-title: 'Connect Claude Desktop or Cursor'
-sidebarTitle: "Claude & Cursor Integration"
+title: 'Connect Claude Desktop or Grok Build (formerly Cursor)'
+sidebarTitle: "Claude & Grok Build integration"
 description: 'Step-by-step guide to connect your AI development environment to the CoinPaprika MCP Server for real-time cryptocurrency data access'
-keywords: ["crypto mcp", "coinpaprika mcp", "connect claude crypto", "cursor crypto mcp", "crypto data claude"]
+keywords: ["crypto mcp", "coinpaprika mcp", "connect claude crypto", "grok build mcp", "cursor crypto mcp", "crypto data claude"]
 ---
 
 ## What you'll learn
 
-This tutorial shows you how to connect Claude Desktop or Cursor to the CoinPaprika MCP Server to access real-time cryptocurrency data. By the end, you'll have live crypto market information available directly in your AI conversations.
+This tutorial shows you how to connect Claude Desktop or Grok Build (formerly Cursor) to the CoinPaprika MCP Server to access real-time cryptocurrency data. By the end, you'll have live crypto market information available directly in your AI conversations.
 
 
 
@@ -15,7 +15,7 @@ This tutorial shows you how to connect Claude Desktop or Cursor to the CoinPapri
 
 Before connecting to the CoinPaprika MCP server, ensure you have:
 
-- [Claude Desktop](https://claude.ai/desktop) or [Cursor](https://cursor.sh/) installed on your system
+- [Claude Desktop](https://claude.ai/desktop) or [Grok Build](https://cursor.com/download) installed on your system
 - Basic familiarity with configuration files
 - Stable internet connection
 
@@ -66,37 +66,33 @@ Save the file and restart Claude Desktop for the changes to take effect.
 </Step>
 </Steps>
 
-### Cursor
+### Grok Build (formerly Cursor)
+
+Cursor was renamed Grok Build on 30 November 2026. The config file kept its name and location.
 
 <Steps>
-<Step title="Open Cursor settings">
-1. In Cursor, go to **Settings** (Cmd/Ctrl + ,)
-2. Navigate to **Tools & Integrations** in the left sidebar
-3. Click **New MCP server**
-
-<Frame>
-  <img src="/images/Cursor2.png" alt="Screenshot showing Cursor settings panel open" />
-</Frame>
+<Step title="Open the config file">
+Open `~/.cursor/mcp.json`, or create it if it isn't there. For one project only, use `.cursor/mcp.json` in that project.
 </Step>
 
-<Step title="Configure MCP Server">
-1. In the MCP server configuration dialog, enter:
-   - **Server name**: `coinpaprika`
-   - **Type**: `url` (select from dropdown)
-   - **URL**: `https://mcp.coinpaprika.com/sse`
-2. Click **Install** to complete the setup
-3. Restart Cursor if prompted
+<Step title="Add the server">
+If the file already lists other servers, add only the `coinpaprika` entry to `mcpServers`:
 
-<Frame>
-  <img src="/images/Cursor1.png" alt="Screenshot showing the MCP server configuration form filled out" />
-</Frame>
+```json
+{
+  "mcpServers": {
+    "coinpaprika": {
+      "url": "https://mcp.coinpaprika.com/sse"
+    }
+  }
+}
+```
+</Step>
+
+<Step title="Restart Grok Build">
+Save the file and restart Grok Build. The server then shows up under **Customize** in the sidebar, where you can switch it on and off.
 </Step>
 </Steps>
-
-<Tip>
-  **Alternative method**: You can also configure Cursor to use any MCP servers configured in Claude Desktop by enabling the Claude Desktop integration in Cursor's settings.
-</Tip>
-
 
 ## Verification
 

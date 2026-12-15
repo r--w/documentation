@@ -164,11 +164,11 @@ Select "Manage Plugins" to see all installed plugins and their status.
 |---|---|---|---|
 | **Install** | `/plugin install` | Add URL to config | `npx skills add` |
 | **What you get** | MCP tools + agent + skills (all bundled) | 30 MCP tools | API knowledge (endpoints, CLI, workflows) |
-| **Works with** | Claude Code only | Claude Desktop, Cursor, VS Code | Claude Code, Cursor, Cline, and more |
+| **Works with** | Claude Code only | Claude Desktop, Grok Build, VS Code | Claude Code, Grok Build, Cline, and more |
 | **Best for** | Claude Code users who want everything in one install | Other AI IDEs | Any agent that makes HTTP calls directly |
 
 <Tip>
-  If you use Claude Code, the plugin is the easiest path -- it bundles everything. For Claude Desktop or Cursor, use the [hosted MCP server](/mcp-connect-claude-cursor) instead.
+  If you use Claude Code, the plugin is the easiest path -- it bundles everything. For Claude Desktop or Grok Build (formerly Cursor), use the [hosted MCP server](/mcp-connect-claude-cursor) instead.
 </Tip>
 
 ---
@@ -219,7 +219,7 @@ Check that the coin ID format is correct (`btc-bitcoin`, not `bitcoin` or `BTC`)
     icon="plug"
     href="/mcp-introduction"
   >
-    Connect Claude Desktop or Cursor to CoinPaprika data
+    Connect Claude Desktop or Grok Build to CoinPaprika data
   </Card>
   <Card
     title="Agent Skills"
@@ -271,11 +271,11 @@ Check that the coin ID format is correct (`btc-bitcoin`, not `bitcoin` or `BTC`)
   <Accordion title="Do I need an API key?">
     Not for the free tier. The plugin uses the free CoinPaprika API (20,000 calls/month, 2,000 assets) by default. No key, no registration.
   </Accordion>
-  <Accordion title="Does the plugin work in Cursor or Claude Desktop?">
-    The plugin is Claude Code only. For Cursor or Claude Desktop, use the [hosted MCP server](/mcp-connect-claude-cursor) instead -- same data, different integration method.
+  <Accordion title="Does the plugin work in Grok Build or Claude Desktop?">
+    The plugin is Claude Code only. For Grok Build or Claude Desktop, use the [hosted MCP server](/mcp-connect-claude-cursor) instead -- same data, different integration method.
   </Accordion>
   <Accordion title="What's the difference between the plugin and the MCP server?">
-    The plugin bundles the MCP server plus extras (agents, skills). If you use Claude Code, the plugin is the easiest path. The standalone MCP server works with more tools (Claude Desktop, Cursor, VS Code).
+    The plugin bundles the MCP server plus extras (agents, skills). If you use Claude Code, the plugin is the easiest path. The standalone MCP server works with more tools (Claude Desktop, Grok Build, VS Code).
   </Accordion>
   <Accordion title="Can I use CoinPaprika and DexPaprika plugins together?">
     Yes. Install both from the same marketplace. CoinPaprika covers centralized exchange data; DexPaprika covers on-chain DEX data.
@@ -288,8 +288,8 @@ Check that the coin ID format is correct (`btc-bitcoin`, not `bitcoin` or `BTC`)
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question","name": "Do I need an API key for the CoinPaprika Claude Code plugin?","acceptedAnswer": {"@type": "Answer","text": "Not for the free tier. 20,000 calls/month, 2,000 assets, no key needed."}},
-      {"@type": "Question","name": "Does the CoinPaprika plugin work in Cursor or Claude Desktop?","acceptedAnswer": {"@type": "Answer","text": "The plugin is Claude Code only. For Cursor or Claude Desktop, use the hosted MCP server instead."}},
-      {"@type": "Question","name": "What is the difference between the CoinPaprika plugin and MCP server?","acceptedAnswer": {"@type": "Answer","text": "The plugin bundles MCP server plus agents and skills. The standalone MCP server works with more tools like Claude Desktop, Cursor, and VS Code."}},
+      {"@type": "Question","name": "Does the CoinPaprika plugin work in Grok Build or Claude Desktop?","acceptedAnswer": {"@type": "Answer","text": "The plugin is Claude Code only. For Grok Build or Claude Desktop, use the hosted MCP server instead."}},
+      {"@type": "Question","name": "What is the difference between the CoinPaprika plugin and MCP server?","acceptedAnswer": {"@type": "Answer","text": "The plugin bundles MCP server plus agents and skills. The standalone MCP server works with more tools like Claude Desktop, Grok Build, and VS Code."}},
       {"@type": "Question","name": "Can I use CoinPaprika and DexPaprika plugins together?","acceptedAnswer": {"@type": "Answer","text": "Yes. Both install from the same marketplace. CoinPaprika covers CEX data, DexPaprika covers on-chain DEX data."}}
     ]
   })}
