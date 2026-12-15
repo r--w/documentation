@@ -5,8 +5,8 @@ This guide explains how to update and maintain the documentation for [docs.coinp
 ## Overview
 
 The documentation is built with Mintlify and consists of:
-- **REST API Reference** (Rendered from `api-reference/rest-api/openapi.yml`)
-- **Streaming API Reference** (Rendered from `api-reference/streaming-api/asyncapi.yml`)
+- **REST API Reference** (Rendered from `api-reference/rest-api/openapi.yaml`)
+- **Streaming API Reference** (Rendered from `api-reference/streaming-api/asyncapi.yaml`)
 - **Guides & SDK Information** (Manually created Markdown `.mdx` files)
 - **Overall Configuration** (`docs.json` handles the main settings, navigation, and branding)
 
@@ -14,8 +14,8 @@ The documentation is built with Mintlify and consists of:
 
 The technical API references are rendered directly from their specification files. Unlike other setups, there is no scraping or code generation step required to update the documentation for the REST or Streaming APIs.
 
-- **To update the REST API:** Modify the content of `api-reference/rest-api/openapi.yml`.
-- **To update the Streaming API:** Modify the content of `api-reference/streaming-api/asyncapi.yml`.
+- **To update the REST API:** Modify the content of `api-reference/rest-api/openapi.yaml`.
+- **To update the Streaming API:** Modify the content of `api-reference/streaming-api/asyncapi.yaml`.
 
 Mintlify will automatically reflect the changes in the documentation when you run the local development server or when the site is deployed.
 
@@ -44,14 +44,14 @@ To preview your changes on your local machine before publishing:
 | ---------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `docs.json`                                    | **Main Settings File**                                          | Controls navigation, branding, SEO, and overall document structure.    |
 | `index.mdx`                                    | [docs.coinpaprika.com](https://docs.coinpaprika.com)            | The main landing page for the documentation.                           |
-| `api-reference/rest-api/openapi.yml`           | The **REST API** tab                                            | The source file that generates the entire REST API reference.          |
-| `api-reference/streaming-api/asyncapi.yml`     | The **Streaming API** tab                                       | The source file that generates the entire Streaming API reference.     |
+| `api-reference/rest-api/openapi.yaml`          | The **REST API** tab                                            | The source file that generates the entire REST API reference.          |
+| `api-reference/streaming-api/asyncapi.yaml`    | The **Streaming API** tab                                       | The source file that generates the entire Streaming API reference.     |
 | `get-started/`                                 | The "SDKs & Libraries" section                                  | Contains individual pages for different official SDKs.                 |
 | `style.css`                                    | Global                                                          | Provides custom CSS styling for the documentation.                     |
 
 ## Summary
 
-- **To update API docs:** Simply edit the corresponding `openapi.yml` or `asyncapi.yml` file. No scraping command is needed.
+- **To update API docs:** Simply edit the corresponding `openapi.yaml` or `asyncapi.yaml` file. No scraping command is needed.
 - **To add guides or pages:** Create a new `.mdx` file and add it to the navigation structure in `docs.json`.
 - **To test changes:** Run `mintlify dev` from the repository root.
 - **`docs.json` is the master file:** It controls navigation, appearance, and site-wide settings.

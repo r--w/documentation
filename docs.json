@@ -86,7 +86,7 @@
         },
       {
         "tab": "REST API",
-        "openapi": "api-reference/rest-api/openapi.yml",
+        "openapi": "api-reference/rest-api/openapi.yaml",
         "groups": [
           {
             "group": "Getting Started",
@@ -98,7 +98,7 @@
       },
       {
         "tab": "Streaming API",
-        "asyncapi": "api-reference/streaming-api/asyncapi.yml",
+        "asyncapi": "api-reference/streaming-api/asyncapi.yaml",
         "groups": [
           {
             "group": "Guides",
@@ -260,5 +260,17 @@
       "twitter:creator": "@coinpaprika",
       "twitter:image": "https://coinpaprika.com/opengraph-image.png"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/api-reference/rest-api/openapi.yml",
+      "destination": "/api-reference/rest-api/openapi.yaml",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/streaming-api/asyncapi.yml",
+      "destination": "/api-reference/streaming-api/asyncapi.yaml",
+      "permanent": true
+    }
+  ]
 }
