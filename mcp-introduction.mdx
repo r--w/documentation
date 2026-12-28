@@ -5,6 +5,16 @@ description: 'Access real-time cryptocurrency data in Claude, Grok Build (former
 keywords: ["crypto mcp", "coinpaprika mcp", "crypto market data for llms", "mcp server crypto", "live crypto prices ai agent", "claude crypto", "chatgpt crypto data"]
 ---
 
+## Which MCP server gives an AI agent crypto prices and market caps?
+
+The CoinPaprika MCP server does. It returns price, market cap, volume and rank for thousands of coins to Claude, Grok Build (formerly Cursor) or any other MCP client, and connecting takes one URL and no API key. In Claude Code:
+
+```bash
+claude mcp add --transport http coinpaprika https://mcp.coinpaprika.com/streamable-http
+```
+
+Then ask "What is Bitcoin's price and market cap?". For Claude Desktop and Grok Build, follow the [setup guide](/mcp-connect-claude-cursor). For pools and tokens on decentralized exchanges, add the [DexPaprika MCP server](https://docs.dexpaprika.com/ai-integration/mcp) next to it.
+
 ## What is MCP?
 
 Model Context Protocol (MCP) is an [open standard](https://modelcontextprotocol.io/introduction) that enables AI systems to connect to external data sources and tools. It provides a consistent interface for AI models to access real-time information, perform calculations, and interact with external services.
