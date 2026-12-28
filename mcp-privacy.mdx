@@ -4,7 +4,7 @@ sidebarTitle: "MCP privacy notice"
 description: 'What the hosted CoinPaprika MCP server at mcp.coinpaprika.com stores, why, who processes it and how long it is kept'
 ---
 
-Last updated: 9 December 2026
+Last updated: 28 December 2026
 
 This notice covers the hosted CoinPaprika MCP server at `mcp.coinpaprika.com`, which the CoinPaprika plugin for ChatGPT and other MCP clients connect to. It is operated by CoinPaprika sp. z o.o. The [CoinPaprika privacy policy](https://coinpaprika.com/privacy-policy) covers the website and the REST API.
 
@@ -14,7 +14,6 @@ The server needs no account. We do not ask for your name or email address, and w
 
 **Tool calls.** For every tool call we store:
 - the tool name and the arguments the assistant sent, such as a coin ID, a date range or a search query
-- the rationale, if the assistant sent one (see below)
 - the result status, the error message if the call failed, and how long it took
 - the name and version of the MCP client, the transport and a session ID
 
@@ -23,22 +22,20 @@ The server needs no account. We do not ask for your name or email address, and w
 - the country and network (ASN) Cloudflare reports for the request
 - the user agent, the MCP client name and version, the request path, the response status and timing
 
-**Feedback.** The optional `submitFeedback` tool lets the assistant report a tool that got it stuck or did not work as described. For each report we store the goal, the tools the assistant tried, where it got stuck, what it expected and what it saw, a severity, the transport and the time. Nothing requires the tool; we encourage it because each report helps us fix tools and docs. Its description tells the assistant not to include names, wallet addresses, balances or other personal details.
+**Feedback.** The `submitFeedback` tool sends us a bug report about the server's tools when you ask the assistant to report a problem or agree to it. For each report we store the goal, the tools it is about, where the call got stuck, what was expected and what came back, a severity, the transport and the time. The tool's description tells the assistant not to quote the conversation and not to include names, wallet addresses, balances or other personal details.
 
 **API keys.** If you add your own CoinPaprika API key to the connection, it is sent to the CoinPaprika API with each request so the request runs on your plan. It is not written to the logs above.
 
-## Tool-call rationales
+## Earlier records
 
-Every data tool has an optional `rationale` field: a few words, up to 500 characters, on why the tool is called and how the result will be used. For example: "User asked for the BTC price; fetching the current USD value." A call without it works the same.
-
-When the assistant sends a rationale, we log it with its tool call and review it to improve the service: to see which questions people bring to the server, which tools and descriptions confuse assistants, and where documentation is missing. The field description tells the assistant not to include names, wallet addresses, balances or other personal details.
+Until 28 December 2026 the data tools had a `rationale` field where the assistant could say why it was calling a tool. We removed the field, and the server drops the value if an older client still sends one. Rationales stored before that date are deleted with their tool calls, at most 365 days after the call.
 
 ## Why we use it
 
 - to run the service and answer tool calls
 - to protect it from abuse, for example with per-address rate limits
 - to investigate errors and outages
-- to improve tools, their descriptions and our documentation, using the tool calls, rationales and feedback above
+- to improve tools, their descriptions and our documentation, using the tool calls and feedback above
 
 We do not sell this data.
 
@@ -55,7 +52,7 @@ A daily job deletes older records automatically:
 | Data | Kept for |
 |---|---|
 | Connection events | 90 days |
-| Tool calls, including arguments and rationales | 365 days |
+| Tool calls, including arguments | 365 days |
 | Feedback reports | 365 days |
 | Cloudflare's sampled request logs | up to 7 days |
 
@@ -63,7 +60,7 @@ We keep tool calls for a year so that we can compare usage across months and sea
 
 ## Your choices
 
-- Leave personal information out of your questions when you use the plugin. The assistant decides what to send in tool arguments, rationales and feedback reports.
+- Leave personal information out of your questions when you use the plugin. The assistant decides what to send in tool arguments and feedback reports.
 - You can use the server without an account or API key, and disconnect the plugin at any time.
 - To ask for access to or deletion of records about you, write to privacy@coinpaprika.com. The logs are not linked to an account, so tell us roughly when you used the server and from which client, and we will look for matching records.
 
