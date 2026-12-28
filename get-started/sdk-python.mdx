@@ -10,6 +10,24 @@ The official Python client library for the CoinPaprika API provides convenient a
   See also: [REST API Reference](/api-reference/rest-api/introduction), [Coverage Checker](/tools/coverage), [Historical OHLCV](/api-reference/coins/get-historical-ohlc)
 </Tip>
 
+## Which price API can I use in a Python trading bot?
+
+Install `coinpaprika-sdk` and call `ticker()`: it returns the current price, 24h change, volume and market cap of a coin, and the free plan needs no key. This loop prints the Bitcoin price once a minute:
+
+```python
+import time
+from coinpaprika.client import Client
+
+client = Client()  # free plan, no key
+
+while True:
+    usd = client.ticker("btc-bitcoin")["quotes"]["USD"]
+    print(f"BTC ${usd['price']:,.2f}, 24h {usd['percent_change_24h']:+.2f}%")
+    time.sleep(60)
+```
+
+These prices are averages across the markets we track, so use them for signals and portfolio value, and read the order book of your own exchange before placing an order. How often prices refresh depends on your [plan](/api-plans).
+
 ## Installation
 
 Install the CoinPaprika Python SDK using pip:

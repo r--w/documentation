@@ -124,6 +124,43 @@ Get the latest Bitcoin price with a simple GET request:
 curl "https://api.coinpaprika.com/v1/tickers/btc-bitcoin"
 ```
 
+## Common tasks
+
+### How do I get daily OHLCV history for Bitcoin?
+
+Call `GET /coins/btc-bitcoin/ohlcv/historical` with `start`, `end` and `interval=24h`. How far back you can go [depends on the plan](/api-reference/coins/get-historical-ohlc), so use a paid key for anything older than a day:
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  "https://api-pro.coinpaprika.com/v1/coins/btc-bitcoin/ohlcv/historical?start=2026-12-01&end=2026-12-03&interval=24h"
+```
+
+If daily prices are enough and you don't need open, high and low, the free plan has them for the last year:
+
+```bash
+curl "https://api.coinpaprika.com/v1/tickers/btc-bitcoin/historical?start=$(date -u +%Y-%m-01)&interval=1d"
+```
+
+### How do I convert between two cryptocurrencies?
+
+Call `GET /price-converter` with two coin ids and an amount. This converts 1 BTC to ETH and works without a key:
+
+```bash
+curl "https://api.coinpaprika.com/v1/price-converter?base_currency_id=btc-bitcoin&quote_currency_id=eth-ethereum&amount=1"
+```
+
+The result is in `price`. Coin ids come from [`GET /search`](/api-reference/tools/search), and `usd-us-dollars` works as a currency too.
+
+### How do I get a coin price by contract address?
+
+Call `GET /contracts/{platform_id}/{contract_address}`. It redirects to the ticker of that coin, so tell curl to follow redirects with `-L`. This returns USDT from its Ethereum contract, without a key:
+
+```bash
+curl -L "https://api.coinpaprika.com/v1/contracts/eth-ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7"
+```
+
+The price is in `quotes.USD.price`. For tokens that trade only on decentralized exchanges, use the [DexPaprika token endpoint](https://docs.dexpaprika.com/tutorials/fetch-token-price).
+
 ## CoinPaprika API support
 
 <CardGroup cols={2}>
