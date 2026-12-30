@@ -22,8 +22,8 @@ info:
 
     ### Example Client (Node.js)
   license:
-    name: Apache 2.0
-    url: 'https://www.apache.org/licenses/LICENSE-2.0'
+    name: CoinPaprika API Terms of Use
+    url: https://coinpaprika.com/terms-api
   x-codeSamples:
     - lang: 'Node.js'
       label: 'Node.js'
