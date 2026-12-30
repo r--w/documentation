@@ -1,0 +1,60 @@
+---
+title: 'Connect CoinPaprika MCP to Codex'
+sidebarTitle: "Codex"
+description: 'Add the CoinPaprika MCP server to OpenAI Codex with one command and ask about coin prices, market caps and exchanges. No API key needed to start.'
+keywords: ["codex mcp", "codex coinpaprika", "openai codex crypto", "codex mcp add", "crypto prices in codex"]
+---
+
+## How do I get crypto prices in Codex?
+
+Add the CoinPaprika MCP server. It takes one command and no API key:
+
+```bash
+codex mcp add coinpaprika --url https://mcp.coinpaprika.com/streamable-http
+```
+
+Start a new Codex session and ask:
+
+```
+What are the top 10 coins by market cap, and how did each one move in the last 24 hours?
+```
+
+`codex mcp list` shows the servers you have configured.
+
+## Or edit the config file
+
+The command writes this to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coinpaprika]
+url = "https://mcp.coinpaprika.com/streamable-http"
+```
+
+## Install the plugin instead
+
+The plugin adds the CoinPaprika and DexPaprika MCP servers together with two [agent skills](/skills). The skills teach Codex the REST APIs and the command-line tools, which helps when it writes code against them.
+
+```bash
+codex plugin marketplace add coinpaprika/skills
+codex plugin add coinpaprika-skills@coinpaprika
+```
+
+Update Codex first: on old versions, such as 0.133, the servers work but the skills don't load.
+
+## Use your own API key
+
+Custom-range OHLCV, ID mappings, the listing changelog and key info need a [paid plan](https://coinpaprika.com/api/pricing). Keep the key in an environment variable and point Codex at it in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coinpaprika]
+url = "https://mcp.coinpaprika.com/streamable-http"
+env_http_headers = { "Authorization" = "COINPAPRIKA_API_KEY" }
+```
+
+Codex reads `COINPAPRIKA_API_KEY` from the environment it starts in and sends the key on its own in the `Authorization` header. Every request in that session then runs on your plan.
+
+## Next steps
+
+- [CoinPaprika MCP server](/mcp-introduction): endpoints and use cases
+- [DexPaprika in Codex](https://docs.dexpaprika.com/ai-integration/codex): pools and tokens on decentralized exchanges
+- [API plans](/api-plans)
