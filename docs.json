@@ -272,6 +272,21 @@
       "source": "/api-reference/streaming-api/asyncapi.yml",
       "destination": "/api-reference/streaming-api/asyncapi.yaml",
       "permanent": true
+    },
+    {
+      "source": "/api-reference/tickers/get-ticker-information-for-all-coins-deprecated",
+      "destination": "/api-reference/tickers/get-tickers-for-all-active-coins",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/tickers/get-ticker-by-id-deprecated",
+      "destination": "/api-reference/tickers/get-ticker-for-a-specific-coin",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/coins/get-twitter-timeline-tweets-for-a-coin-deprecated",
+      "destination": "/api-reference/coins/get-coin-by-id",
+      "permanent": true
     }
   ]
 }
